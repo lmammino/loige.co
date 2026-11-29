@@ -13,6 +13,7 @@ tags:
   - bedrock
   - ai
 description: 'How to run large LLM workloads on Amazon Bedrock batch inference at half the on-demand price, orchestrated with AWS Lambda durable functions in plain TypeScript.'
+bluesky_url: "https://bsky.app/profile/loige.co/post/3n3i2epl27c2z"
 ---
 
 Recently I worked on a project where I had to push 6,156 scanned PDF documents through a vision-capable LLM to extract 10 structured fields per document. The interesting part of this process is that nobody was sitting in front of a browser waiting for this task to finish. So the process didn't need to be particularly fast or interactive. I just needed the whole pile processed accurately and the results to be saved somewhere when it was done.
