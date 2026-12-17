@@ -127,13 +127,13 @@ There have been lots of interesting announcements during the last re:Invent in V
 This year I did a bit less public speaking than usual. Between book writing and wanting to spend more time with family (and travel less), I had to be more selective with my engagements. Still, I managed to deliver **8 different talks** throughout the year:
 
 - [**Those unknown Static APIs**](/speaking/static-apis-coderful/) at Coderful (Aci Castello, Italy) - January 24
-- [**Serverless Rust: Your Low-Risk Entry Point to Rust in Production**](/speaking/serverless-rust-rust-global-2025/) at Rust Global (London, England) - February 21
-- [**Let's talk about Rust: Rust and AWS Serverless with Luciano**](/speaking/rust-and-aws-serverless-gbe-podcast/) at GBE Podcast (Remote) - March 27
-- [**Building Secure and Efficient SaaS Platforms on AWS Serverless**](/speaking/saas-on-aws-serverless-aws-community-day-italy-2025/) at AWS Community Day Italy (Milan, Italy) - April 2
-- [**AWS Lambda: Rust to the Rescue**](/speaking/aws-lambda-rust-to-the-rescue-aws-ug-catania/) at AWS User Group Catania (Remote) - April 17
-- [**Sviluppatore Senior**](/speaking/sviluppatore-senior-il-podcast-open-source/) at Il Podcast Open Source (Remote) - May 7
+- [**Serverless Rust: Your Low-Risk Entry Point to Rust in Production**](/speaking/serverless-rust-rust-global/) at Rust Global (London, England) - February 21
+- [**Let's talk about Rust: Rust and AWS Serverless with Luciano**](/speaking/lets-talk-about-rust-and-aws-serverless-podcast/) at GBE Podcast (Remote) - March 27
+- [**Building Secure and Efficient SaaS Platforms on AWS Serverless**](/speaking/building-secure-and-efficient-saas-platforms-on-aws-serverless-aws-community-day-it-2025/) at AWS Community Day Italy (Milan, Italy) - April 2
+- [**AWS Lambda: Rust to the Rescue**](/speaking/aws-lambda-rust-to-the-rescue/) at AWS User Group Catania (Remote) - April 17
+- [**Sviluppatore Senior**](/speaking/senior-dev-open-source-podcast/) at Il Podcast Open Source (Remote) - May 7
 - [**Rust Roundtable**](/speaking/rust-roundtable-francesco-ciulla/) at Francesco Ciulla's Channel (Remote) - May 30
-- [**Node.js Design Patterns (4th ed) AMA Session**](/speaking/nodejs-design-patterns-4th-edition-ama-packt-webinar/) at Packt Webinar (Remote) - November 13
+- [**Node.js Design Patterns (4th ed) AMA Session**](/speaking/ask-me-anything-nodejs-packt/) at Packt Webinar (Remote) - November 13
 
 By the way, I recently updated this website to have a dedicated page for each talk, where you can find slides and video recordings when available. Check out the [speaking page](/speaking/) for the full archive!
 

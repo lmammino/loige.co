@@ -29,7 +29,7 @@ jobs:
       - name: Begin CI...
         uses: actions/checkout@v4
 
-      - name: Setup mise (node, pnpm, lefthook)
+      - name: Setup mise (node, pnpm, lefthook, lychee)
         uses: jdx/mise-action@v4
         with:
           version: 2026.7.0
@@ -57,6 +57,9 @@ jobs:
 
       - name: Build
         run: mise run build
+
+      - name: Check internal links
+        run: mise run links:check
 
       - name: Fix permissions
         run: |

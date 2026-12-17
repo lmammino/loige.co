@@ -97,7 +97,7 @@ many more maintained by the community.
 
 Rust on Lambda is growing up fast. And for good reasons! If you want the long version of why Rust is
 such a great fit, check out my older post on
-[why you should consider Rust for your Lambdas](/posts/why-you-should-consider-rust-for-your-lambdas/).
+[why you should consider Rust for your Lambdas](/why-you-should-consider-rust-for-your-lambdas/).
 
 Switching to Rust does not make the cross-cutting concerns go away.
 Logging, auth, validation, rate limits: every Rust Lambda has them too,
@@ -2234,9 +2234,9 @@ example in your own AWS account.
 - [GitHub's REST rate limit docs](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api):
   a practical example of how to expose rate limit state to clients.
 - My older Rust Lambda pieces:
-  [why Rust for Lambda](/posts/why-you-should-consider-rust-for-your-lambdas/)
+  [why Rust for Lambda](/why-you-should-consider-rust-for-your-lambdas/)
   and
-  [coauthoring a book about Rust and Lambda](/posts/coauthoring-a-book-about-rust-and-lambda/).
+  [coauthoring a book about Rust and Lambda](/coauthoring-a-book-about-rust-and-lambda/).
 
 Happy layering, and if you end up writing your own Lambda middleware, I
 would love to hear about them on [Bluesky](https://bsky.app/profile/loige.co). 🦋

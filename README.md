@@ -20,8 +20,9 @@ git clone https://github.com/lmammino/loige.co.git
 ## 2. Install the toolchain with mise (recommended)
 
 This project uses [mise](https://mise.jdx.dev) to install and pin the exact
-versions of Node.js, pnpm and [lefthook](https://lefthook.dev) (git hooks),
-locked in [`mise.lock`](./mise.lock):
+versions of Node.js, pnpm, [lefthook](https://lefthook.dev) (git hooks) and
+[lychee](https://lychee.cli.rs) (link checker), locked in
+[`mise.lock`](./mise.lock):
 
 ```bash
 mise install
@@ -77,8 +78,9 @@ mise tasks
 ```
 
 The main ones: `dev`, `build`, `preview`, `check` (astro check), `lint`
-(Biome), `lint:fix`, `format:check` / `format` (Prettier), and `ci` (what the
-CI pipeline runs).
+(Biome), `lint:fix`, `format:check` / `format` (Prettier), `links:check`
+(broken internal links/anchors in the built site, run it after `build`), and
+`ci` (what the CI pipeline runs).
 
 ## 6. Deploy the website
 

@@ -1,0 +1,31 @@
+# Link checker config (https://lychee.cli.rs), used by `mise run links:check`.
+#
+# Checks the *built* site: every internal link and anchor in dist/**/*.html
+# must resolve to a real file / element id. It runs fully offline (no network),
+# so it is fast and deterministic. External (http/https) links are NOT checked,
+# except links to the site itself (https://loige.co/...), which the mise task
+# remaps to the build output (the remap needs an absolute path, so it is passed
+# on the command line rather than set here).
+
+# Internal links only: never touch the network.
+offline = true
+no_progress = true
+
+# Resolve root-relative links (`/some-post/`) against the build output.
+root_dir = "dist"
+
+# Mirror how GitHub Pages serves the site: `/foo/` -> `/foo/index.html` and
+# `/foo` -> `/foo.html` (e.g. `/404`).
+index_files = ["index.html"]
+fallback_extensions = ["html"]
+
+# Also verify `#anchors` (in-page and cross-page) point to an existing id.
+include_fragments = "full"
+
+exclude = [
+  # Protocol-relative URLs (`//slides.com/...`) are external links, but in
+  # offline mode they get resolved as `file://<host>/...`.
+  '^file://[^/]',
+  # Disqus comment anchors: only exist once Disqus loads at runtime.
+  '#comment-\d+$',
+]
