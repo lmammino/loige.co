@@ -57,10 +57,6 @@ run = "pnpm prettier --write --ignore-unknown"
 description = "Check internal links and anchors in the built site (needs dist/, see lychee.toml)"
 run = "lychee 'dist/**/*.html'"
 
-[tasks."links:external"]
-description = "Check external links in the built site over the network (slow, needs dist/, see lychee.external.toml)"
-run = "lychee --config lychee.external.toml 'dist/**/*.html'"
-
 [tasks.ci]
 description = "Everything CI runs: lint, format check, build, link check"
 depends = ["lint", "format:check"]
