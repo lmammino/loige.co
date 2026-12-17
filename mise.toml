@@ -8,6 +8,7 @@ node = "26"
 # keep in sync with the packageManager field in package.json
 pnpm = "11.10.0"
 lefthook = "2"
+lychee = "0.24"
 
 # Tasks are the source of truth for project commands: CI and lefthook both
 # call them. package.json scripts are kept for npm-ecosystem compatibility.
@@ -52,7 +53,11 @@ run = "pnpm prettier --write ."
 description = "Prettier write specific files (used by the pre-commit hook)"
 run = "pnpm prettier --write --ignore-unknown"
 
+[tasks."links:check"]
+description = "Check internal links and anchors in the built site (needs dist/, see lychee.toml)"
+run = "lychee 'dist/**/*.html'"
+
 [tasks.ci]
-description = "Everything CI runs: lint, format check, build"
+description = "Everything CI runs: lint, format check, build, link check"
 depends = ["lint", "format:check"]
-run = "pnpm build"
+run = ["pnpm build", { task = "links:check" }]

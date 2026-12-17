@@ -8,14 +8,15 @@ Personal blog and website for Luciano Mammino (loige.co), built with Astro 7. Th
 
 ## Development Commands
 
-**Toolchain**: managed by [mise](https://mise.jdx.dev) (`mise.toml` + `mise.lock` pin Node.js, pnpm and lefthook). Run `mise install` once. Project commands are defined as **mise tasks** — the same tasks CI and the git hooks run — list them with `mise tasks`.
+**Toolchain**: managed by [mise](https://mise.jdx.dev) (`mise.toml` + `mise.lock` pin Node.js, pnpm, lefthook and lychee). Run `mise install` once. Project commands are defined as **mise tasks** — the same tasks CI and the git hooks run — list them with `mise tasks`.
 
 - `mise run dev` - Start dev server at http://localhost:4321
 - `mise run build` - Build static site (runs `astro check` then `astro build`)
 - `mise run preview` - Preview production build locally
 - `mise run lint` / `mise run lint:fix` - Biome check / auto-fix
 - `mise run format:check` / `mise run format` - Prettier check / write
-- `mise run ci` - Everything CI runs (lint + format check + build)
+- `mise run links:check` - Check internal links and anchors in the built site (requires a fresh `dist/`, so run `mise run build` first)
+- `mise run ci` - Everything CI runs (lint + format check + build + link check)
 
 The equivalent `pnpm` scripts (`pnpm dev`, `pnpm build`, ...) still work.
 
@@ -105,9 +106,16 @@ Located in `scripts/` (run with `pnpm tsx scripts/<name>.ts`):
 
 Two GitHub Actions workflows, both installing the toolchain via mise (`jdx/mise-action`, versions resolved from `mise.lock`):
 
-- `.github/workflows/ci.yml`: runs on pull requests — `mise run lint`, `mise run format:check`, `mise run build`
-- `.github/workflows/deploy.yml`: push to main, daily cron (00:01 UTC), manual dispatch — builds and deploys to GitHub Pages, then purges the Cloudflare CDN cache
+- `.github/workflows/ci.yml`: runs on pull requests — `mise run lint`, `mise run format:check`, `mise run build`, `mise run links:check`
+- `.github/workflows/deploy.yml`: push to main, daily cron (00:01 UTC), manual dispatch — builds, checks links (`mise run links:check`, a broken internal link blocks the deploy) and deploys to GitHub Pages, then purges the Cloudflare CDN cache
 - Both require system dependencies: `build-essential`, `libcairo2-dev`, `libpango1.0-dev`, `libjpeg-dev`, `libgif-dev`, `librsvg2-dev` (for Canvas)
+
+### Link checking
+
+`mise run links:check` runs [lychee](https://lychee.cli.rs) (config in `lychee.toml`) over `dist/**/*.html`, fully offline: every internal link and `#anchor` must resolve to a real file / element id in the build output. External links are not checked. It needs the build output, so it is not part of the pre-commit hook (a build takes minutes).
+
+- Posts live at the site root (`/<slug>/`), NOT under `/posts/`; talks live under `/speaking/<slug>/`. In both cases `<slug>` is the `slug` field of the entry's frontmatter.
+- Heading anchors are the slugified heading text (e.g. `## Symfony implementation` → `#symfony-implementation`).
 
 ## Important Notes
 
