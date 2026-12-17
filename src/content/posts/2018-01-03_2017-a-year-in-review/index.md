@@ -219,7 +219,7 @@ Also, I am getting more and more interested in the following technologies:
 
 ## Previous years goals
 
-Now it's time to check whether I met [the goals I set last year](https://loige.co/2016-a-year-in-review#expectationsfornextyear):
+Now it's time to check whether I met [the goals I set last year](https://loige.co/2016-a-year-in-review#expectations-for-next-year):
 
 - ✅ **Keep improving my knowledge of Node.js and everything related**
 - 😐 **Publish the first version of my side project with Andrea**  

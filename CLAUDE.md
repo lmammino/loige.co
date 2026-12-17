@@ -112,7 +112,7 @@ Two GitHub Actions workflows, both installing the toolchain via mise (`jdx/mise-
 
 ### Link checking
 
-`mise run links:check` runs [lychee](https://lychee.cli.rs) (config in `lychee.toml`) over `dist/**/*.html`, fully offline: every internal link and `#anchor` must resolve to a real file / element id in the build output. External links are not checked. It needs the build output, so it is not part of the pre-commit hook (a build takes minutes).
+`mise run links:check` runs [lychee](https://lychee.cli.rs) (config in `lychee.toml`) over `dist/**/*.html`, fully offline: every internal link and `#anchor` must resolve to a real file / element id in the build output. Absolute links to the site itself (`https://loige.co/...`) are remapped to `dist/` and checked too; other external links are not checked. It needs the build output, so it is not part of the pre-commit hook (a build takes minutes).
 
 - Posts live at the site root (`/<slug>/`), NOT under `/posts/`; talks live under `/speaking/<slug>/`. In both cases `<slug>` is the `slug` field of the entry's frontmatter.
 - Heading anchors are the slugified heading text (e.g. `## Symfony implementation` → `#symfony-implementation`).

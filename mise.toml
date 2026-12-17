@@ -55,7 +55,9 @@ run = "pnpm prettier --write --ignore-unknown"
 
 [tasks."links:check"]
 description = "Check internal links and anchors in the built site (needs dist/, see lychee.toml)"
-run = "lychee 'dist/**/*.html'"
+# --remap: absolute links to the site itself (https://loige.co/...) are
+# internal links too, so check them against the build output.
+run = '''lychee --remap '^https?://loige\.co(/|$) file://{{config_root}}/dist/' 'dist/**/*.html''''
 
 [tasks.ci]
 description = "Everything CI runs: lint, format check, build, link check"

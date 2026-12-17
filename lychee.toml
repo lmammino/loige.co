@@ -2,7 +2,10 @@
 #
 # Checks the *built* site: every internal link and anchor in dist/**/*.html
 # must resolve to a real file / element id. It runs fully offline (no network),
-# so it is fast and deterministic. External (http/https) links are NOT checked.
+# so it is fast and deterministic. External (http/https) links are NOT checked,
+# except links to the site itself (https://loige.co/...), which the mise task
+# remaps to the build output (the remap needs an absolute path, so it is passed
+# on the command line rather than set here).
 
 # Internal links only: never touch the network.
 offline = true
